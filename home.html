@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Lumia Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo"><h2 class="text-gradient">Lumia</h2></div>
+        <ul class="nav-menu">
+            <li class="active"><a href="home.html">Dashboard</a></li>
+            <li><a href="books.html">List of Books</a></li>
+            <li><a href="manage-books.html">Manage Books</a></li>
+            <li><a href="students.html">Students</a></li>
+            <li><a href="issue-return.html">Issue / Return (Fines)</a></li>
+            <li><a href="index.html" onclick="logout()">Logout</a></li>
+        </ul>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div>
+                <h1>Welcome back, Admin</h1>
+                <p style="color: var(--text-muted);">Real-time snapshot of library resources.</p>
+            </div>
+            <div>
+                <img src="https://ui-avatars.com/api/?name=Admin&background=4F46E5&color=fff" alt="Admin" style="border-radius: 50%; width: 48px; border: 2px solid var(--primary-light);">
+            </div>
+        </header>
+
+        <section class="content-area">
+            <div class="stats-grid">
+                <div class="glass-panel stat-card">
+                    <span class="stat-title">Catalog Inventory</span>
+                    <span class="stat-value text-gradient" id="totalBooksStat">0</span>
+                </div>
+                <div class="glass-panel stat-card">
+                    <span class="stat-title">Registered Students</span>
+                    <span class="stat-value text-gradient" id="totalStudentsStat">0</span>
+                </div>
+                <div class="glass-panel stat-card">
+                    <span class="stat-title">Active Borrows</span>
+                    <span class="stat-value text-gradient" style="color: var(--warning) !important; -webkit-text-fill-color: var(--warning);" id="activeIssuesStat">0</span>
+                </div>
+                <div class="glass-panel stat-card">
+                    <span class="stat-title">Fines Collected</span>
+                    <span class="stat-value text-gradient" style="color: var(--danger) !important; -webkit-text-fill-color: var(--danger);" id="totalFinesStat">$0</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

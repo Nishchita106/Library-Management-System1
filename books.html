@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List of Books - Lumia Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo"><h2 class="text-gradient">Lumia</h2></div>
+        <ul class="nav-menu">
+            <li><a href="home.html">Dashboard</a></li>
+            <li class="active"><a href="books.html">List of Books</a></li>
+            <li><a href="manage-books.html">Manage Books</a></li>
+            <li><a href="students.html">Students</a></li>
+            <li><a href="issue-return.html">Issue / Return (Fines)</a></li>
+            <li><a href="index.html" onclick="logout()">Logout</a></li>
+        </ul>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div>
+                <h1>Library Collection</h1>
+                <p style="color: var(--text-muted);">Browse and issue books to students directly.</p>
+            </div>
+        </header>
+
+        <section class="content-area">
+            <div class="books-toolbar">
+                <input type="text" id="searchInput" class="form-control search-input" placeholder="Search title or author...">
+                <select id="categoryFilter" class="form-control" style="width: auto;">
+                    <option value="All">All Categories</option>
+                    <option value="Fiction">Fiction</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Science">Science</option>
+                    <option value="General">General</option>
+                </select>
+            </div>
+
+            <div class="books-grid" id="booksGrid"></div>
+            <div id="noResults" style="display: none; text-align: center; padding: 3rem; color: var(--text-muted);">
+                <h3>No books found.</h3>
+            </div>
+        </section>
+    </div>
+
+    <!-- Borrow Modal -->
+    <div class="modal-overlay" id="borrowModal">
+        <div class="glass-panel modal-content">
+            <button class="close-modal" onclick="closeBorrowModal()">&times;</button>
+            <h2 style="margin-bottom: 1rem;">Issue Book</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">Due date is automatically set 14 days from today.</p>
+            <form id="borrowForm">
+                <input type="hidden" id="modalBookId">
+                <div class="form-group">
+                    <label>Select Student</label>
+                    <select id="studentSelect" class="form-control" required></select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Issue</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderBooksList();
+            document.getElementById('searchInput').addEventListener('input', renderBooksList);
+            document.getElementById('categoryFilter').addEventListener('change', renderBooksList);
+        });
+    </script>
+</body>
+</html>

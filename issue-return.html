@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue & Returns - Lumia Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo"><h2 class="text-gradient">Lumia</h2></div>
+        <ul class="nav-menu">
+            <li><a href="home.html">Dashboard</a></li>
+            <li><a href="books.html">List of Books</a></li>
+            <li><a href="manage-books.html">Manage Books</a></li>
+            <li><a href="students.html">Students</a></li>
+            <li class="active"><a href="issue-return.html">Issue / Return (Fines)</a></li>
+            <li><a href="index.html" onclick="logout()">Logout</a></li>
+        </ul>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div>
+                <h1>Issue & Return Tracker</h1>
+                <p style="color: var(--text-muted);">Manage borrows, returns strictly within 14-days, and fine collection.</p>
+            </div>
+        </header>
+
+        <section class="content-area">
+            <div class="glass-panel" style="padding: 2rem;">
+                <h2 style="margin-bottom: 1.5rem;">Transaction History</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Trans ID</th>
+                                <th>Book Title</th>
+                                <th>Student</th>
+                                <th>Issue Date</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Curr. Fine ($)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
